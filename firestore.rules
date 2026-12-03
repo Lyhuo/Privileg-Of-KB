@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only these signed-in people can read or change data.
+    // Add or remove emails here, then run:  firebase deploy --only firestore:rules
+    function isStaff() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'kkon00644@gmail.com',
+          'add-another-staff-email@example.com'
+        ];
+    }
+
+    match /cash_chunks/{id}  { allow read, write: if isStaff(); }
+    match /parts_chunks/{id} { allow read, write: if isStaff(); }
+    match /meta/{id}         { allow read, write: if isStaff(); }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

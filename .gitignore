@@ -1,0 +1,6 @@
+.firebase/
+node_modules/
+*.xlsx
+*.XLSX
+*.csv
+.DS_Store

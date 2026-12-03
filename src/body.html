@@ -1,0 +1,57 @@
+<div class="loader" id="loader"><div id="loaderBox"><div class="spin"></div><b id="loaderMsg" style="font:700 16px var(--font-d);color:var(--ink)">Connecting to Firebase…</b><div style="font-size:12.5px;margin-top:4px">KBC Coupon Hub</div></div></div>
+<div class="dropveil" id="dropveil">Drop your Excel file here<br><span style="font:500 15px var(--font)">to upload &amp; sync</span></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">K</div><div><b>Coupon Hub</b><small>KBC Network Support</small></div></div>
+    <div class="nav-label">Dashboards</div>
+    <nav class="nav" id="nav">
+      <a data-page="summary" href="#summary"><span data-i="grid"></span>Summary</a>
+      <a data-page="cash" href="#cash"><span data-i="ticket"></span>Cash Coupon</a>
+      <a data-page="parts" href="#parts"><span data-i="wrench"></span>SpareParts Privilege</a>
+      <a data-page="expiring" href="#expiring"><span data-i="clock"></span>Expire Soon<span class="count" id="navCount">0</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="row"><span>Cash coupon lines</span><b class="tnum" id="sfCash">–</b></div>
+      <div class="row"><span>Privilege machines</span><b class="tnum" id="sfParts">–</b></div>
+      <div class="row"><span>Last sync</span><b id="sfSync">Never</b></div>
+      <div class="row"><span>Database</span><b id="cloudState">Connecting…</b></div>
+      <div class="row"><span>Signed in</span><b id="userEmail" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="">-</b></div>
+      <div class="side-btns">
+        <button id="themeBtn" title="Switch light / dark"><span data-i="moon"></span>Theme</button>
+        <button id="signoutBtn" title="Sign out"><span data-i="x"></span>Sign out</button>
+      </div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div>
+        <div class="eyebrow"><i id="eyeDot"></i><span id="eyeTxt">KBC Network Support · Dealer Network</span></div>
+        <h1 id="pgTitle">Summary</h1>
+        <p id="pgSub"></p>
+      </div>
+      <div class="actions">
+        <button class="btn sync" id="uploadBtn"><span data-i="upload"></span>Upload &amp; Sync</button>
+        <button class="btn" id="exportBtn"><span data-i="download"></span>Export<span data-i="chevdown"></span></button>
+        <button class="btn primary" id="addBtn"><span data-i="plus"></span><span id="addTxt">Add record</span></button>
+        <div class="menu" id="exportMenu" hidden></div>
+      </div>
+    </header>
+    <section class="page" id="page-summary" hidden></section>
+    <section class="page" id="page-cash" hidden></section>
+    <section class="page" id="page-parts" hidden></section>
+    <section class="page" id="page-expiring" hidden></section>
+    <p style="text-align:center;font-size:12px;color:var(--ink3);margin-top:30px">Data is stored in your Firebase database and shared with everyone who is signed in. Use Export to download Excel files.</p>
+  </main>
+</div>
+<input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+<div id="modalRoot"></div>
+<div class="toasts" id="toasts"></div>
+<datalist id="dl-ads"></datalist><datalist id="dl-prov"></datalist><datalist id="dl-city"></datalist><datalist id="dl-prod"></datalist><datalist id="dl-model"></datalist>
+<div class="loader" id="login" hidden><form id="loginForm" class="card" style="width:min(400px,calc(100vw - 32px));padding:30px;text-align:left;box-shadow:var(--shadow-lg)" novalidate>
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px"><div class="logo">K</div><div><b style="font:800 20px var(--font-d);color:var(--ink);display:block">Coupon Hub</b><small>KBC Network Support</small></div></div>
+  <div class="field"><label for="lgEmail">Email</label><input id="lgEmail" type="email" autocomplete="username" style="width:100%" required></div>
+  <div class="field" style="margin-top:12px"><label for="lgPass">Password</label><input id="lgPass" type="password" autocomplete="current-password" style="width:100%" required></div>
+  <div class="err" id="lgErr" hidden style="margin-top:10px"></div>
+  <button class="btn primary" id="lgBtn" type="submit" style="width:100%;justify-content:center;margin-top:18px;--accent:var(--parts)">Sign in</button>
+  <button class="link" id="lgReset" type="button" style="margin-top:14px;font-size:12.5px">Forgot password?</button>
+</form></div>
